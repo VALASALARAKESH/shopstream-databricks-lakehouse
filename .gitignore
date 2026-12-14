@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+.databricks/
+.ipynb_checkpoints/

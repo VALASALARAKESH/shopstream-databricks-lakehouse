@@ -1,0 +1,24 @@
+{
+  "customers": 1000,
+  "products": 197,
+  "bronze_orders": 13717,
+  "duplicate_line_ids": 234,
+  "invalid_quantity_rows": 259,
+  "valid_deduplicated": 13228,
+  "silver_non_cancelled": 11061,
+  "completed_lines": 8876,
+  "completed_revenue": "1957482.07",
+  "categories": {
+    "beauty": "187268.73",
+    "books": "261403.86",
+    "electronics": "243726.66",
+    "fashion": "268969.44",
+    "fitness": "258136.76",
+    "grocery": "220361.17",
+    "home-kitchen": "284432.61",
+    "toys": "233182.84"
+  },
+  "simulated_files": 60,
+  "simulated_events": 1500,
+  "validation": "PASS: local CSV, Decimal reconciliation, mocked file writer, Python syntax and job JSON checks only"
+}

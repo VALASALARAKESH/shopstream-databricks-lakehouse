@@ -1,0 +1,42 @@
+{
+  "name": "shopstream_daily_batch",
+  "max_concurrent_runs": 1,
+  "schedule": {
+    "quartz_cron_expression": "0 0 2 * * ?",
+    "timezone_id": "UTC",
+    "pause_status": "PAUSED"
+  },
+  "tasks": [
+    {
+      "task_key": "bronze_ingestion",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/REPLACE_ME/ShopStream/01_bronze_batch_ingestion",
+        "source": "WORKSPACE"
+      }
+    },
+    {
+      "task_key": "silver_layer",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/REPLACE_ME/ShopStream/02_silver_layer",
+        "source": "WORKSPACE"
+      },
+      "depends_on": [
+        {
+          "task_key": "bronze_ingestion"
+        }
+      ]
+    },
+    {
+      "task_key": "gold_layer",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/REPLACE_ME/ShopStream/03_gold_layer",
+        "source": "WORKSPACE"
+      },
+      "depends_on": [
+        {
+          "task_key": "silver_layer"
+        }
+      ]
+    }
+  ]
+}
